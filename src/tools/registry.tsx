@@ -85,10 +85,10 @@ export const TOOLS: ToolDef[] = [
   },
   {
     id: "modbus-frame",
-    name: "Modbus 帧工具",
+    name: "Modbus 主站",
     category: "通讯调试",
-    keywords: ["modbus", "rtu", "crc", "寄存器"],
-    blurb: "FC03/FC06 组帧与 CRC",
+    keywords: ["modbus", "rtu", "tcp", "crc", "寄存器", "轮询"],
+    blurb: "RTU/TCP 轮询、读写寄存器",
     component: ModbusFrame,
   },
   ph(

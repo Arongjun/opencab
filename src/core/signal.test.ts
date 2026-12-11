@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { engToMA, mAToEng, absoluteError } from "./signal";
-import { crc16Modbus, buildReadHolding, verifyCrc } from "./modbus";
+import {
+  crc16Modbus,
+  buildReadHolding,
+  verifyCrc,
+  parseRtuResponse,
+  regsToFloat,
+  rtuToTcp,
+  tcpToRtu,
+} from "./modbus";
 import { currentFromPower } from "./electrical";
 import { pt100Resistance } from "./thermocouple";
 import { pulseEquivalent } from "./servo";
@@ -25,6 +33,32 @@ describe("modbus", () => {
     expect(crc16Modbus(frame.slice(0, -2))).toBe(
       frame[frame.length - 2] | (frame[frame.length - 1] << 8),
     );
+  });
+
+  it("parses holding register response", () => {
+    const body = [1, 3, 4, 0x00, 0x64, 0x01, 0x2c];
+    const crc = crc16Modbus(body);
+    const frame = [...body, crc & 0xff, (crc >> 8) & 0xff];
+    const parsed = parseRtuResponse(frame);
+    expect(parsed.registers).toEqual([100, 300]);
+  });
+
+  it("round-trips TCP MBAP", () => {
+    const rtu = buildReadHolding(1, 0, 2);
+    const { adu } = rtuToTcp(rtu);
+    expect(adu[6]).toBe(1);
+    expect(adu[7]).toBe(3);
+    const back = tcpToRtu(adu);
+    expect(back.slice(0, -2)).toEqual(rtu.slice(0, -2));
+  });
+
+  it("decodes float ABCD", () => {
+    const buf = new ArrayBuffer(4);
+    new DataView(buf).setFloat32(0, 12.5, false);
+    const b = new Uint8Array(buf);
+    const r0 = (b[0] << 8) | b[1];
+    const r1 = (b[2] << 8) | b[3];
+    expect(regsToFloat(r0, r1, "ABCD")).toBeCloseTo(12.5, 3);
   });
 });
 

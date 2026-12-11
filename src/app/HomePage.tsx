@@ -20,22 +20,13 @@ export function HomePage() {
 
   return (
     <div className="home">
-      <section className="hero">
-        <div className="hero-copy">
-          <p className="eyebrow">Industrial Field Toolkit</p>
-          <h1>开柜 OpenCab</h1>
-          <p className="lede">
-            柜旁即用的仪控 / 电气 / PLC 工具台：信号换算、对点记录、Modbus
-            组帧、串口联调。无广告、无积分，禁止商用、保留署名。
-          </p>
+      <header className="home-slim">
+        <div>
+          <p className="eyebrow">开柜 OpenCab</p>
+          <h1>现场工具台</h1>
+          <p>先选要用的工具。Modbus 主站支持 TCP / RTU 轮询、改寄存器、翻线圈。</p>
         </div>
-        <div className="hero-panel" aria-hidden>
-          <div className="cab-visual">
-            <div className="cab-door" />
-            <div className="cab-wave" />
-          </div>
-        </div>
-      </section>
+      </header>
 
       <section className="home-section">
         <h2>现场快速入口</h2>

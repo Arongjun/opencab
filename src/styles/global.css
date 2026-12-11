@@ -798,6 +798,252 @@ button {
   }
 }
 
+.mb {
+  min-height: calc(100vh - 96px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.mb-head h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 22px;
+}
+
+.mb-head p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.mb-link {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.mb-link button {
+  border: 0;
+  background: transparent;
+  padding: 8px 16px;
+}
+
+.mb-link button.on {
+  background: var(--accent);
+  color: #042f2e;
+  font-weight: 700;
+}
+
+.mb-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-panel);
+}
+
+.mb-bar label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.mb-bar input,
+.mb-bar select,
+.mb-edit {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 8px;
+  min-width: 88px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.mb-warn {
+  color: var(--amber);
+  font-size: 12px;
+  align-self: center;
+}
+
+.mb-split {
+  flex: 1;
+  min-height: 360px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.75fr);
+  gap: 8px;
+}
+
+.mb-table-wrap,
+.mb-log {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-panel);
+  overflow: auto;
+  min-height: 0;
+}
+
+.mb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.mb-table th,
+.mb-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.mb-table th {
+  position: sticky;
+  top: 0;
+  background: #0c1824;
+  color: var(--muted);
+  font-weight: 600;
+  text-align: right;
+}
+
+[data-theme="light"] .mb-table th {
+  background: #e8eef4;
+}
+
+.mb-table td.addr,
+.mb-table th:first-child,
+.mb-table td:first-child {
+  text-align: left;
+  color: var(--accent);
+}
+
+.mb-table .hex {
+  color: var(--amber);
+}
+
+.mb-table .empty {
+  text-align: left;
+  color: var(--muted);
+  font-family: var(--font);
+  padding: 28px 14px;
+}
+
+.mb-table tr:hover td {
+  background: var(--bg-hover);
+}
+
+.mb-write,
+.mb-log-head button {
+  border: 1px solid var(--border);
+  background: transparent;
+  border-radius: 7px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+
+.coil {
+  display: inline-block;
+  min-width: 42px;
+  text-align: center;
+  border-radius: 999px;
+  padding: 2px 8px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.coil.on {
+  color: #042f2e;
+  background: var(--ok);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.mb-log {
+  display: flex;
+  flex-direction: column;
+}
+
+.mb-log-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--bg-panel);
+}
+
+.mb-log ol {
+  list-style: none;
+  margin: 0;
+  padding: 6px 8px 12px;
+}
+
+.mb-log li {
+  display: grid;
+  grid-template-columns: 92px 36px 1fr;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 4px 0;
+  border-bottom: 1px dashed color-mix(in srgb, var(--border) 70%, transparent);
+}
+
+.mb-log li span {
+  color: var(--muted);
+}
+
+.mb-log code {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.mb-log .d-tx b { color: var(--accent); }
+.mb-log .d-rx b { color: #7dd3fc; }
+.mb-log .d-err b,
+.mb-log .d-err code { color: var(--danger); }
+
+.home-slim {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.home-slim h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 28px;
+}
+
+.home-slim p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
 @media (max-width: 960px) {
   .hero,
   .grid-2,
@@ -807,6 +1053,10 @@ button {
 
   .sidebar {
     display: none;
+  }
+
+  .mb-split {
+    grid-template-columns: 1fr;
   }
 
   .search-wrap {

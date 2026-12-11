@@ -61,7 +61,7 @@ export function TopBar() {
         >
           {theme === "dark" ? "浅色" : "深色"}
         </button>
-        <span className="ver">v0.1.1</span>
+        <span className="ver">v0.1.2</span>
       </div>
     </header>
   );
