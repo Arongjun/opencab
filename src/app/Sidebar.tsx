@@ -29,8 +29,7 @@ export function Sidebar() {
                 title={t.name}
                 onClick={() => openTool(t.id)}
               >
-                <span className="nav-dot" />
-                {!collapsed ? <span>{t.name}</span> : null}
+                {!collapsed ? <span>{t.name}</span> : <span className="nav-mini">{t.name.slice(0, 1)}</span>}
               </button>
             ))}
           </div>

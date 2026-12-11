@@ -88,6 +88,8 @@ export function ModbusFrame() {
   const [period, setPeriod] = useState(1000);
   const [timeout, setTimeoutMs] = useState(800);
   const [order, setOrder] = useState<WordOrder>("ABCD");
+  const [fmt, setFmt] = useState<"dec" | "hex" | "bin">("dec");
+  const [base, setBase] = useState<0 | 1>(0);
   const [connected, setConnected] = useState(false);
   const [polling, setPolling] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -102,6 +104,12 @@ export function ModbusFrame() {
   const inflight = useRef(false);
 
   const isReg = fc === 3 || fc === 4;
+
+  function showVal(v: number) {
+    if (fmt === "hex") return v.toString(16).toUpperCase().padStart(4, "0");
+    if (fmt === "bin") return v.toString(2).padStart(16, "0");
+    return String(v);
+  }
   const serialOk = typeof navigator !== "undefined" && "serial" in navigator;
 
   function log(dir: LogLine["dir"], text: string) {
@@ -329,7 +337,7 @@ export function ModbusFrame() {
         )}
         {!connected ? (
           <button type="button" className="primary" onClick={() => void connect()}>
-            {link === "rtu" ? "选择串口" : "就绪"}
+            {link === "rtu" ? "选择串口并连接" : "连接"}
           </button>
         ) : (
           <button type="button" onClick={() => void disconnect()}>
@@ -366,9 +374,24 @@ export function ModbusFrame() {
           超时 ms
           <input type="number" min={200} value={timeout} onChange={(e) => setTimeoutMs(Number(e.target.value))} />
         </label>
+        <label>
+          数据格式
+          <select value={fmt} onChange={(e) => setFmt(e.target.value as "dec" | "hex" | "bin")}>
+            <option value="dec">十进制</option>
+            <option value="hex">十六进制</option>
+            <option value="bin">二进制</option>
+          </select>
+        </label>
+        <label>
+          基址
+          <select value={base} onChange={(e) => setBase(Number(e.target.value) as 0 | 1)}>
+            <option value={0}>0</option>
+            <option value={1}>1</option>
+          </select>
+        </label>
         {isReg ? (
           <label>
-            32位序
+            字序
             <select value={order} onChange={(e) => setOrder(e.target.value as WordOrder)}>
               <option value="ABCD">ABCD</option>
               <option value="CDAB">CDAB</option>
@@ -378,15 +401,15 @@ export function ModbusFrame() {
           </label>
         ) : null}
         <button type="button" className="primary" disabled={!connected || busy} onClick={() => void readOnce()}>
-          读一次
+          读/写
         </button>
         {!polling ? (
           <button type="button" disabled={!connected} onClick={startPoll}>
-            开始轮询
+            扫描
           </button>
         ) : (
           <button type="button" onClick={stopPoll}>
-            停止轮询
+            停止
           </button>
         )}
       </section>
@@ -398,11 +421,10 @@ export function ModbusFrame() {
               {isReg ? (
                 <tr>
                   <th>地址</th>
-                  <th>无符号</th>
+                  <th>值</th>
                   <th>有符号</th>
-                  <th>HEX</th>
                   <th>Float32</th>
-                  <th>写入</th>
+                  <th />
                 </tr>
               ) : (
                 <tr>
@@ -416,16 +438,16 @@ export function ModbusFrame() {
               {isReg
                 ? regs.map((v, i) => {
                     const addr = start + i;
+                    const shown = addr + base;
                     const next = regs[i + 1];
                     const floatText =
                       next == null ? "—" : regsToFloat(v, next, order).toFixed(4);
                     return (
                       <tr key={addr}>
-                        <td className="addr">{addr}</td>
-                        <td>{v}</td>
-                        <td>{toSigned16(v)}</td>
-                        <td className="hex">{v.toString(16).toUpperCase().padStart(4, "0")}</td>
-                        <td className="hex">{floatText}</td>
+                        <td className="addr">{shown}</td>
+                        <td>{showVal(v)}</td>
+                        <td className="dim">{toSigned16(v)}</td>
+                        <td className="dim">{floatText}</td>
                         <td>
                           {editAddr === addr ? (
                             <form
@@ -466,7 +488,7 @@ export function ModbusFrame() {
                     const addr = start + i;
                     return (
                       <tr key={addr}>
-                        <td className="addr">{addr}</td>
+                        <td className="addr">{addr + base}</td>
                         <td>
                           <span className={on ? "coil on" : "coil"}>{on ? "ON" : "OFF"}</span>
                         </td>
@@ -485,7 +507,7 @@ export function ModbusFrame() {
                   })}
               {(isReg ? regs.length : bits.length) === 0 ? (
                 <tr>
-                  <td colSpan={isReg ? 6 : 3} className="empty">
+                  <td colSpan={isReg ? 5 : 3} className="empty">
                     连接后点「读一次」。寄存器点「改」回车写入；线圈点「翻转」。
                   </td>
                 </tr>
@@ -495,7 +517,7 @@ export function ModbusFrame() {
         </div>
         <aside className="mb-log">
           <div className="mb-log-head">
-            <span>报文</span>
+            <span>总线监视</span>
             <button type="button" onClick={() => setLogs([])}>
               清空
             </button>

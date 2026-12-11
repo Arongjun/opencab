@@ -22,27 +22,8 @@ export function TopBar() {
         >
           ☰
         </button>
-        <div className="logo-mark" aria-hidden>
-          <svg viewBox="0 0 48 48" width="28" height="28">
-            <rect x="6" y="8" width="22" height="32" rx="2" fill="currentColor" opacity="0.25" />
-            <path
-              d="M28 10h10a2 2 0 0 1 2 2v24a2 2 0 0 1-2 2H28"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-            />
-            <path
-              d="M14 24h18"
-              stroke="var(--accent)"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            />
-            <circle cx="34" cy="24" r="2.5" fill="var(--accent)" />
-          </svg>
-        </div>
         <div className="brand-text">
-          <div className="brand-name">开柜 OpenCab</div>
-          <div className="brand-slogan">打开电柜，打开工具</div>
+          <div className="brand-name">开柜</div>
         </div>
       </div>
       <div className="search-wrap">
@@ -61,7 +42,7 @@ export function TopBar() {
         >
           {theme === "dark" ? "浅色" : "深色"}
         </button>
-        <span className="ver">v0.1.2</span>
+        <span className="ver">v0.1.3</span>
       </div>
     </header>
   );

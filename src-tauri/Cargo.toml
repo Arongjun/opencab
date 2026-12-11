@@ -1,6 +1,6 @@
 [package]
 name = "opencab"
-version = "0.1.2"
+version = "0.1.3"
 description = "开柜 OpenCab — 开源工控工具箱"
 authors = ["OpenCab Contributors"]
 edition = "2021"
