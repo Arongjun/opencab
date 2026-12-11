@@ -65,13 +65,57 @@ button:disabled { opacity: 0.45; cursor: default; }
 
 .topbar {
   height: var(--topbar-h);
-  display: grid;
-  grid-template-columns: auto minmax(180px, 1fr) auto;
+  display: flex;
+  align-items: stretch;
   gap: 12px;
-  align-items: center;
   padding: 0 10px;
   background: var(--bg-elevated);
   border-bottom: 1px solid var(--border);
+}
+
+.desk-tabs { display: flex; align-items: stretch; flex: 1; gap: 2px; }
+.desk-tabs button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  padding: 0 14px;
+  color: var(--muted);
+}
+.desk-tabs button.on { color: var(--text); border-bottom-color: var(--accent); }
+
+.desk { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.pane-tabs {
+  display: flex;
+  gap: 0;
+  padding: 0 8px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+}
+.pane-tabs button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 7px 12px;
+}
+.pane-tabs button.on { color: var(--text); background: var(--bg); }
+.desk-fill { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; }
+.desk-fill .tool-header { display: none; }
+.desk-fill .tool-shell { max-width: none; height: 100%; padding: 12px 14px; }
+.desk-fill .grid-2 { height: calc(100% - 4px); align-items: stretch; }
+.desk-fill .panel { min-height: 0; }
+.desk-fill .log { min-height: 280px; height: 100%; }
+.desk-fill .mb { min-height: 0; height: 100%; padding: 8px 10px 0; }
+
+.statusbar {
+  height: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .brand {
@@ -82,7 +126,7 @@ button:disabled { opacity: 0.45; cursor: default; }
   cursor: pointer;
 }
 
-.brand-name { font-weight: 600; font-size: 13px; }
+.brand-name { font-weight: 600; font-size: 13px; display: flex; align-items: center; }
 
 .search-wrap { max-width: 480px; width: 100%; justify-self: center; }
 
@@ -202,7 +246,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 
 .muted { color: var(--muted); }
 
-.tool-shell { max-width: 1080px; }
+.tool-shell { max-width: none; }
 
 .tool-header {
   display: flex;

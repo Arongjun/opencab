@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { useAppStore } from "../app/store";
 
 type Props = {
   id: string;
@@ -8,26 +7,12 @@ type Props = {
   children: ReactNode;
 };
 
-export function ToolShell({ id, title, subtitle, children }: Props) {
-  const favorites = useAppStore((s) => s.favorites);
-  const toggleFavorite = useAppStore((s) => s.toggleFavorite);
-  const starred = favorites.includes(id);
-
+export function ToolShell({ title, subtitle, children }: Props) {
   return (
     <div className="tool-shell">
       <header className="tool-header">
-        <div>
-          <h1>{title}</h1>
-          {subtitle ? <p className="tool-sub">{subtitle}</p> : null}
-        </div>
-        <button
-          type="button"
-          className={`star-btn ${starred ? "on" : ""}`}
-          onClick={() => toggleFavorite(id)}
-          title={starred ? "取消收藏" : "收藏到首页"}
-        >
-          {starred ? "★ 已收藏" : "☆ 收藏"}
-        </button>
+        <h1>{title}</h1>
+        {subtitle ? <p className="tool-sub">{subtitle}</p> : null}
       </header>
       <div className="tool-body">{children}</div>
     </div>

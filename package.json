@@ -1,7 +1,7 @@
 {
   "name": "opencab",
   "private": true,
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "开柜 OpenCab — 开源工控工具箱（禁止商用）",
   "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
