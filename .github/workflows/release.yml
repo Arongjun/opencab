@@ -1,0 +1,82 @@
+# 云端打包开柜安装包：推送 tag / 点 Actions 手动运行即可
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      release_draft:
+        description: "创建 GitHub Release 草稿"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  publish-tauri:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-latest
+            args: ""
+          - platform: ubuntu-22.04
+            args: ""
+          - platform: macos-latest
+            args: "--target aarch64-apple-darwin"
+          - platform: macos-latest
+            args: "--target x86_64-apple-darwin"
+
+    runs-on: ${{ matrix.platform }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build and upload
+        uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: v__VERSION__
+          releaseName: "开柜 OpenCab v__VERSION__"
+          releaseBody: |
+            ## 下载安装包
+            见下方 Assets。
+
+            - Windows：`.msi` / `.exe`（NSIS）
+            - Linux：`.AppImage` / `.deb`
+            - macOS：`.dmg`（未签名，首次打开可能需右键「打开」）
+
+            ## 说明
+            计算结果为工程估算，正式选型请以规范与厂家资料为准。
+          releaseDraft: ${{ github.event_name == 'workflow_dispatch' && inputs.release_draft || true }}
+          prerelease: false
+          args: ${{ matrix.args }}
