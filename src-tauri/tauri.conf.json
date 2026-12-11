@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "OpenCab",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "identifier": "com.opencab.app",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -12,11 +12,14 @@
   "app": {
     "windows": [
       {
-        "title": "开柜 OpenCab — 打开电柜，打开工具",
-        "width": 1280,
-        "height": 800,
-        "minWidth": 960,
-        "minHeight": 640
+        "title": "开柜 OpenCab",
+        "width": 1360,
+        "height": 860,
+        "minWidth": 1024,
+        "minHeight": 680,
+        "center": true,
+        "decorations": true,
+        "resizable": true
       }
     ],
     "security": {
@@ -25,10 +28,27 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis", "msi"],
+    "targets": ["nsis"],
+    "publisher": "OpenCab",
+    "copyright": "Copyright (c) 2026 开柜 OpenCab",
+    "category": "Utility",
+    "shortDescription": "开柜 OpenCab — 工控工具箱",
+    "longDescription": "面向仪控 / 电气 / 自动化现场的开源工具箱：信号换算、对点、Modbus、串口、电气计算。禁止商用，保留署名。",
+    "licenseFile": "../LICENSE",
     "windows": {
       "webviewInstallMode": {
-        "type": "downloadBootstrapper"
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "both",
+        "languages": ["SimpChinese", "English"],
+        "displayLanguageSelector": false,
+        "installerIcon": "icons/icon.ico",
+        "headerImage": "nsis/header.bmp",
+        "sidebarImage": "nsis/sidebar.bmp",
+        "startMenuFolder": "开柜 OpenCab",
+        "compression": "lzma"
       }
     },
     "icon": [

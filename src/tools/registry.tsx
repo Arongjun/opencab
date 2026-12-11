@@ -13,6 +13,7 @@ import { NetworkPing } from "./NetworkPing";
 import { PlcInstructions } from "./PlcInstructions";
 import { Translation } from "./Translation";
 import { Resources } from "./Resources";
+import { About } from "./About";
 import { Placeholder } from "./Placeholder";
 
 export type ToolCategory =
@@ -206,6 +207,14 @@ export const TOOLS: ToolDef[] = [
     keywords: ["资源", "学习", "链接", "规范"],
     blurb: "外链与社区入口",
     component: Resources,
+  },
+  {
+    id: "about",
+    name: "关于与赞赏",
+    category: "资源中心",
+    keywords: ["关于", "赞赏", "支持", "协议", "license"],
+    blurb: "协议说明与微信赞赏码",
+    component: About,
   },
   ph(
     "remote-placeholder",

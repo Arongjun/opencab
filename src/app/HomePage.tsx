@@ -1,7 +1,14 @@
 import { findTool, TOOLS } from "../tools/registry";
 import { useAppStore } from "./store";
 
-const QUICK = ["signal-4-20", "io-checkout", "modbus-frame", "serial-port", "loop-check"];
+const QUICK = [
+  "signal-4-20",
+  "io-checkout",
+  "modbus-frame",
+  "serial-port",
+  "loop-check",
+  "about",
+];
 
 export function HomePage() {
   const favorites = useAppStore((s) => s.favorites);
@@ -15,11 +22,11 @@ export function HomePage() {
     <div className="home">
       <section className="hero">
         <div className="hero-copy">
-          <p className="eyebrow">开源工控工具箱</p>
+          <p className="eyebrow">Industrial Field Toolkit</p>
           <h1>开柜 OpenCab</h1>
           <p className="lede">
-            为仪控、电气、自动化现场准备的桌面工具集——算信号、查线色、对点位、组
-            Modbus 帧，无广告、无积分。
+            柜旁即用的仪控 / 电气 / PLC 工具台：信号换算、对点记录、Modbus
+            组帧、串口联调。无广告、无积分，禁止商用、保留署名。
           </p>
         </div>
         <div className="hero-panel" aria-hidden>

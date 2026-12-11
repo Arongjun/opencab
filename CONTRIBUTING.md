@@ -2,29 +2,31 @@
 
 感谢参与 **开柜 OpenCab**。
 
+本项目协议为 **PolyForm Noncommercial 1.0.0**：贡献代码同样受该协议约束，**禁止商用**，且须保留署名与来源。
+
 ## 开发
 
 ```bash
 npm install
-npm run dev          # 仅前端
-npm run tauri dev    # 桌面壳
+npm run dev
+npm run tauri dev
 npm test
 npm run build
 ```
 
 ## 新增工具
 
-1. 在 `src/core/` 放可单测的纯计算逻辑（如有）
-2. 在 `src/tools/` 写 React 工具页
-3. 在 `src/tools/registry.tsx` 注册：`id / name / category / keywords`
-4. 为 `core` 补充单元测试
+1. `src/core/` 放可单测逻辑  
+2. `src/tools/` 写工具页  
+3. 在 `src/tools/registry.tsx` 注册  
+4. 补充测试  
 
 ## 提交
 
-- 中文或英文 commit message 均可，说清楚「为什么」
-- 不要提交广告、积分、杀软白名单诱导相关内容
-- 计算类请注明公式假设与适用范围
+- 说明「为什么」  
+- 不要加广告、积分、商业导流  
+- 不要删除或替换版权与作者署名  
 
 ## 行为准则
 
-尊重现场工程师与学生贡献者。Issue / PR 讨论对事不对人。
+尊重现场工程师与学生贡献者。Issue / PR 对事不对人。

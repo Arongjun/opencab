@@ -1,21 +1,92 @@
-MIT License
+PolyForm Noncommercial License 1.0.0
 
-Copyright (c) 2026 OpenCab Contributors
+Copyright (c) 2026 开柜 OpenCab 作者（薛定谔的猫 / Arongjun）及贡献者
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Acceptance
+In order to get any license under these terms, you must agree to them as both
+strict parties intend to be bound.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Copyright License
+The licensor grants you a copyright license for the software to do everything
+you might do with the software that would otherwise infringe the licensor’s
+copyright in it for any permitted purpose. However, you may only distribute the
+software according to Distribution License and make modifications of the
+software under Changes and New Works License.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Notices
+You must ensure that anyone who gets a copy of any part of the software from you
+also gets a copy of these terms or the URL for them above, as well as copies of
+any plain-text lines beginning with Copyright that the licensor has in notices
+that you received with the software.
+
+Distribution License
+The licensor grants you an additional copyright license to distribute copies of
+the software. This license is limited to noncommercial purposes.
+
+Changes and New Works License
+The licensor grants you an additional copyright license to make modifications of
+the software and create new works based on the software. This license is limited
+to noncommercial purposes. You must ensure that anyone who gets a copy of any
+part of the software from you also gets a copy of these terms or the URL for
+them above, as well as copies of any plain-text lines beginning with Copyright
+that the licensor has in notices that you received with the software. You must
+not remove or alter copyright, authorship, trademark, or source attribution
+notices from the software or from documentation you distribute with it.
+
+Patent License
+The licensor grants you a patent license for the software that covers patent
+claims the licensor can license, or becomes able to license, that you would
+infringe by using the software.
+
+Noncommercial Purposes
+Any noncommercial purpose is a permitted purpose. Noncommercial purposes include
+personal study, research, teaching, and evaluation, as well as use by public
+educational institutions and non-profit organizations when not for commercial
+advantage.
+
+Fair Use
+You may have rights under copyright that this license cannot change, for example
+fair use / fair dealing.
+
+No Other Rights
+These terms do not allow you to sublicense or transfer any of your licenses to
+anyone else, or prevent the licensor from granting licenses to anyone else.
+These terms do not imply any other licenses.
+
+Patent Defense
+If you make any written claim that the software infringes or contributes to
+infringement of any patent, your patent license for the software granted under
+these terms ends immediately.
+
+Violations
+The first time you are notified in writing that you have violated any of these
+terms, or done anything with the software that is not licensed, your licenses
+continue only if you come into full compliance within 30 days of receiving
+notice, and take practical steps to cure past violations. Otherwise, all
+licenses end immediately.
+
+No Liability
+As far as the law allows, the software comes as is, without any warranty or
+condition, and the licensor will not be liable to you for any damages arising
+out of these terms or the use or nature of the software, under any kind of legal
+claim.
+
+Definitions
+The licensor is the individual or entity offering these terms, and the software
+is the software the licensor makes available under these terms, including any
+portion of it.
+You refers to the individual or entity agreeing to these terms.
+Your licenses are all the licenses granted to you for the software under these
+terms.
+Use means anything you do with the software requiring one of your licenses.
+
+---
+中文摘要（非正式译本，以英文正文为准）：
+
+本软件采用 PolyForm Noncommercial 1.0.0。
+- 允许个人学习、研究、教学、评估及非营利、非商业使用。
+- 禁止将本软件用于商业目的（含收费售卖、捆绑销售、作为商业产品主要组成部分等）。
+- 分发或修改时必须保留版权声明、作者署名与来源信息，不得删除或替换署名来源。
+- 软件按现状提供，作者不承担因使用产生的损害赔偿责任。
+
+完整官方文本：https://polyformproject.org/licenses/noncommercial/1.0.0/
